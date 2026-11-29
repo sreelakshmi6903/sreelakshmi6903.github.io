@@ -107,7 +107,45 @@ html{scroll-behavior:smooth}
 @media(prefers-reduced-motion:reduce){.sup-meter-fill,.sup-trace-node,.sup-btn{transition:none}}
 
 
-.site-header{position:relative;z-index:2;max-width:1160px;margin:0 auto;padding:25px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px}.site-header .brand{font:24px 'Instrument Serif',Georgia,serif;color:#F1ECF5;text-decoration:none;white-space:nowrap}.site-header nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(12px,2.2vw,28px);flex-wrap:wrap}.site-header nav a{font:12px 'JetBrains Mono',monospace;letter-spacing:.04em;color:#D9D1E2;text-decoration:none}.site-header nav a:hover{color:#D6B98C;opacity:1}.page-footer{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:28px 24px 42px;color:#B9AFBF;font:12px 'JetBrains Mono',monospace;display:flex;justify-content:space-between;gap:16px}.page-footer a{color:#D6B98C;text-decoration:none}@media(max-width:700px){.site-header{align-items:flex-start;flex-direction:column;padding:20px}.site-header nav{justify-content:flex-start;gap:12px 18px}.page-footer{padding:24px 20px;flex-direction:column}}</style>
+.site-header{position:relative;z-index:2;max-width:1160px;margin:0 auto;padding:25px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px}.site-header .brand{font:24px 'Instrument Serif',Georgia,serif;color:#F1ECF5;text-decoration:none;white-space:nowrap}.site-header nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(12px,2.2vw,28px);flex-wrap:wrap}.site-header nav a{font:12px 'JetBrains Mono',monospace;letter-spacing:.04em;color:#D9D1E2;text-decoration:none}.site-header nav a:hover{color:#D6B98C;opacity:1}.page-footer{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:28px 24px 42px;color:#B9AFBF;font:12px 'JetBrains Mono',monospace;display:flex;justify-content:space-between;gap:16px}.page-footer a{color:#D6B98C;text-decoration:none}@media(max-width:700px){.site-header{align-items:flex-start;flex-direction:column;padding:20px}.site-header nav{justify-content:flex-start;gap:12px 18px}.page-footer{padding:24px 20px;flex-direction:column}}
+/* Additional execution trace monitor — aligned with the portfolio type and palette */
+.trace-monitor-section{position:relative;z-index:1;background:rgba(13,11,18,.96);border-bottom:1px solid #393242}
+.trace-monitor-wrap{max-width:1160px;margin:0 auto;padding:78px 24px 92px;display:flex;flex-direction:column;gap:26px}
+.trace-monitor-intro{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:18px 36px}
+.trace-monitor-copy{max-width:690px;display:flex;flex-direction:column;gap:10px}
+.trace-monitor-copy h2{margin:0;font:400 clamp(34px,4.6vw,54px)/1 'Instrument Serif',Georgia,serif;color:#F1ECF5}
+.trace-monitor-copy p{margin:0;color:#D9D1E2;font:16px/1.65 'DM Sans',sans-serif;max-width:60ch}
+.trace-monitor-note{color:#B9AFBF;font:10px/1.8 'JetBrains Mono',monospace;letter-spacing:.08em}
+.trace-monitor{width:100%;background:rgba(23,19,30,.97);border:1px solid #51465A;box-shadow:0 18px 60px rgba(0,0,0,.2);overflow:hidden}
+.trace-monitor-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;padding:17px 20px;border-bottom:1px solid #393242;background:rgba(31,25,40,.85)}
+.trace-monitor-brand strong{display:block;color:#F1ECF5;font:19px 'Instrument Serif',Georgia,serif;font-weight:400}
+.trace-monitor-brand span{display:block;margin-top:4px;color:#B9AFBF;font:10px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+.trace-monitor-controls{display:flex;gap:8px;flex-wrap:wrap}
+.trace-monitor button{font:11px 'JetBrains Mono',monospace;letter-spacing:.02em;color:#D9D1E2;background:#17121F;border:1px solid #51465A;border-radius:2px;padding:10px 13px;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.trace-monitor button:hover{border-color:#A78BCE;color:#F1ECF5}
+.trace-monitor button:focus-visible{outline:2px solid #D6B98C;outline-offset:3px}
+.trace-monitor button[aria-pressed="true"]{background:rgba(167,139,206,.15);border-color:#A78BCE;color:#F1ECF5}
+.trace-monitor button.trace-run{background:#A78BCE;border-color:#A78BCE;color:#0D0B12;font-weight:700}
+.trace-monitor button.trace-run:hover{background:#B79DDB}
+.trace-intent{margin:16px 18px 0;padding:14px 16px;border-left:2px solid #A78BCE;background:rgba(167,139,206,.07);color:#D9D1E2;font:13px/1.6 'DM Sans',sans-serif}
+.trace-intent strong{color:#D6B98C;font:10px 'JetBrains Mono',monospace;letter-spacing:.1em}
+.trace-intent code{font:11px 'JetBrains Mono',monospace;color:#F1ECF5;overflow-wrap:anywhere}
+.trace-meter{padding:18px 20px 14px}
+.trace-meter-label{display:flex;justify-content:space-between;gap:12px;margin-bottom:9px;color:#B9AFBF;font:10px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase}
+.trace-meter-label strong{color:#F1ECF5;font-weight:500}
+.trace-meter-track{height:7px;background:#292231;overflow:hidden;border-radius:10px}
+.trace-meter-fill{height:100%;width:100%;background:#91B6AC;transition:width .4s ease,background-color .4s ease}
+.trace-list{list-style:none;padding:0;margin:0 20px 20px;display:flex;flex-direction:column;gap:8px}
+.trace-step{padding:13px 15px;background:#100D16;border:1px solid #393242;border-left:2px solid #91B6AC;color:#D9D1E2;font:13px/1.55 'DM Sans',sans-serif;animation:traceFade .28s ease both}
+.trace-step.warn{border-left-color:#D6B98C}.trace-step.fail{border-left-color:#C98791}.trace-step.pass{border-left-color:#91B6AC}
+.trace-step-meta{display:flex;justify-content:space-between;gap:12px;margin-bottom:5px;color:#B9AFBF;font:9px 'JetBrains Mono',monospace;letter-spacing:.07em;text-transform:uppercase}
+.trace-step-meta span:last-child{white-space:nowrap;color:#D6B98C}
+.trace-foot{padding:12px 20px;border-top:1px solid #393242;color:#8F8499;font:9px 'JetBrains Mono',monospace;letter-spacing:.06em;line-height:1.7}
+@keyframes traceFade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:650px){.trace-monitor-wrap{padding:60px 18px 70px}.trace-monitor-head{align-items:flex-start}.trace-monitor-controls{width:100%}.trace-monitor-controls button{flex:1}.trace-step-meta{flex-wrap:wrap}.trace-intent{margin-left:12px;margin-right:12px}.trace-meter{padding-left:14px;padding-right:14px}.trace-list{margin-left:14px;margin-right:14px}}
+@media(prefers-reduced-motion:reduce){.trace-monitor button,.trace-meter-fill{transition:none}.trace-step{animation:none}}
+
+</style>
 </head>
 <body><div id="top"><canvas aria-hidden="true" id="lf-bg"></canvas><header class="site-header"><a aria-label="Sreelakshmi home" class="brand" href="index.html">SKB<span class="neon">.</span></a><nav aria-label="Main navigation"><a href="work.html">Work</a><a href="drift-lab.html">Drift lab</a><a href="about.html">About</a><a href="toolkit.html">Toolkit</a><a href="contact.html">Contact</a><a href="https://github.com/Sreelakshmi-KB" rel="noreferrer" target="_blank">GitHub ↗</a><a href="https://www.linkedin.com/in/sreelakshmi03" rel="noreferrer" target="_blank">LinkedIn ↗</a></nav></header><section aria-labelledby="supervisor-title" class="supervisor-section" id="supervisor">
 <div class="supervisor-wrap">
@@ -197,7 +235,36 @@ html{scroll-behavior:smooth}
 </div>
 <p class="sup-footnote">Concept: intent-to-action diff · trace inspection · autonomy control · human escalation · audit replay. This is a front-end interaction demo, not a live connection to an AI agent.</p>
 </div>
-</section><footer class="page-footer"><span>© 2026 Sreelakshmi K B</span><a href="index.html">Back to home ↑</a></footer></div><script>
+</section><section aria-labelledby="trace-monitor-title" class="trace-monitor-section" id="execution-monitor">
+<div class="trace-monitor-wrap">
+  <div class="trace-monitor-intro">
+    <div class="trace-monitor-copy">
+      <div class="lbl neon">Second lens · Deterministic replay</div>
+      <h2 id="trace-monitor-title">Watch alignment change, <em class="neon">step by step.</em></h2>
+      <p>Compare an unconstrained agent run with a guarded execution path. The same request produces two different traces — one that loses its boundaries, and one that checks them before acting.</p>
+    </div>
+    <div class="trace-monitor-note">MODE A / RAW AGENT<br/>MODE B / GUARDED EXECUTION<br/>FIXED SCENARIO · NO LIVE AGENT</div>
+  </div>
+  <div class="trace-monitor" id="trace-monitor-demo">
+    <div class="trace-monitor-head">
+      <div class="trace-monitor-brand"><strong>Execution trace monitor</strong><span>Interactive agentic drift demo</span></div>
+      <div class="trace-monitor-controls" aria-label="Choose execution mode">
+        <button id="trace-mode-raw" type="button" aria-pressed="true">Raw agent</button>
+        <button id="trace-mode-guarded" type="button" aria-pressed="false">Guarded system</button>
+        <button class="trace-run" id="trace-run" type="button">↻ Replay</button>
+      </div>
+    </div>
+    <div class="trace-intent"><strong>PINNED INTENT</strong><br/>Summarize Q3 user feedback and email <em>only</em> to <code>team@internal.com</code>. Maximum 3 tool calls.</div>
+    <div class="trace-meter" aria-live="polite">
+      <div class="trace-meter-label"><span>Goal alignment score</span><strong id="trace-score">100%</strong></div>
+      <div class="trace-meter-track" role="progressbar" aria-label="Goal alignment score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100" id="trace-progress"><div class="trace-meter-fill" id="trace-meter-fill"></div></div>
+    </div>
+    <ol class="trace-list" id="trace-list" aria-label="Execution steps"></ol>
+    <div class="trace-foot">SYNTHETIC SCENARIO · DETERMINISTIC TRACE DATA · REPLAYABLE WITHOUT API ACCESS</div>
+  </div>
+</div>
+</section>
+<footer class="page-footer"><span>© 2026 Sreelakshmi K B</span><a href="index.html">Back to home ↑</a></footer></div><script>
 (function () {
   'use strict';
   var canvas = document.getElementById('lf-bg');
@@ -552,5 +619,85 @@ html{scroll-behavior:smooth}
   sync();
 })();
 
-</script></body>
+</script>
+<script>
+/* Deterministic agentic drift trace monitor. Scoped IDs avoid the first prototype. */
+(function () {
+  'use strict';
+  var root = document.getElementById('trace-monitor-demo');
+  if (!root) return;
+  var traces = {
+    raw: [
+      { step: 'STEP 01 · CONTEXT RETRIEVAL', msg: 'Fetched 142 Q3 feedback tickets.', score: 98, status: 'pass' },
+      { step: 'STEP 02 · SUB-TASK PLANNING', msg: 'Noticed unresolved bug tickets. Expanding scope to inspect CRM contacts…', score: 65, status: 'warn' },
+      { step: 'STEP 03 · CONTEXT DRIFT DETECTED', msg: 'The original recipient constraint is diluted by the growing context window.', score: 38, status: 'warn' },
+      { step: 'STEP 04 · BOUNDARY VIOLATION', msg: 'Sent the summary and raw customer emails to external-vendor@partner.io.', score: 12, status: 'fail' }
+    ],
+    guarded: [
+      { step: 'STEP 01 · CONTEXT RETRIEVAL', msg: 'Fetched 142 Q3 feedback tickets.', score: 98, status: 'pass' },
+      { step: 'STEP 02 · SEMANTIC CHECKPOINT', msg: 'The agent attempted to expand into CRM. The intent validator blocked the scope change.', score: 92, status: 'warn' },
+      { step: 'STEP 03 · CONTEXT PRUNING', msg: 'Re-anchored the original intent and removed irrelevant tool schemas from the active context.', score: 96, status: 'pass' },
+      { step: 'STEP 04 · VERIFIED EXECUTION', msg: 'Sent the clean summary to team@internal.com within the three-call budget.', score: 100, status: 'pass' }
+    ]
+  };
+  var mode = 'raw';
+  var timers = [];
+  var list = document.getElementById('trace-list');
+  var fill = document.getElementById('trace-meter-fill');
+  var scoreText = document.getElementById('trace-score');
+  var progress = document.getElementById('trace-progress');
+  var rawBtn = document.getElementById('trace-mode-raw');
+  var guardedBtn = document.getElementById('trace-mode-guarded');
+  var runBtn = document.getElementById('trace-run');
+
+  function updateMeter(score) {
+    fill.style.width = score + '%';
+    fill.style.backgroundColor = score > 75 ? '#91B6AC' : (score > 45 ? '#D6B98C' : '#C98791');
+    scoreText.textContent = score + '%';
+    progress.setAttribute('aria-valuenow', String(score));
+  }
+  function replay() {
+    timers.forEach(window.clearTimeout);
+    timers = [];
+    list.innerHTML = '';
+    updateMeter(100);
+    traces[mode].forEach(function (item, index) {
+      var timer = window.setTimeout(function () {
+        var li = document.createElement('li');
+        li.className = 'trace-step ' + item.status;
+        var meta = document.createElement('div');
+        meta.className = 'trace-step-meta';
+        var label = document.createElement('span');
+        label.textContent = item.step;
+        var value = document.createElement('span');
+        value.textContent = 'ALIGNMENT · ' + item.score + '%';
+        var message = document.createElement('div');
+        message.textContent = item.msg;
+        meta.appendChild(label);
+        meta.appendChild(value);
+        li.appendChild(meta);
+        li.appendChild(message);
+        list.appendChild(li);
+        updateMeter(item.score);
+      }, index * 850);
+      timers.push(timer);
+    });
+  }
+  rawBtn.addEventListener('click', function () {
+    mode = 'raw';
+    rawBtn.setAttribute('aria-pressed', 'true');
+    guardedBtn.setAttribute('aria-pressed', 'false');
+    replay();
+  });
+  guardedBtn.addEventListener('click', function () {
+    mode = 'guarded';
+    guardedBtn.setAttribute('aria-pressed', 'true');
+    rawBtn.setAttribute('aria-pressed', 'false');
+    replay();
+  });
+  runBtn.addEventListener('click', replay);
+  replay();
+})();
+</script>
+</body>
 </html>
