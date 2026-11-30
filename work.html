@@ -1,581 +1,461 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
+<meta charset="utf-8">
 <title>Selected work · Sreelakshmi K B</title>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="Engineering work in agentic AI evaluation, drift monitoring and backend systems." name="description"/>
-<link href="https://fonts.googleapis.com" rel="preconnect"/>
-<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Engineering work in agentic AI evaluation, drift monitoring and backend systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
 <style>
-body{margin:0; background:#0D0B12}
-a:hover{opacity:.75}
-a:focus-visible{outline:2px solid #A78BCE;outline-offset:3px}
+:root{
+  --bg:#0A090A; --surface:#141214; --line:#2B2528; --line-strong:#5A4A50;
+  --text:#F7F3F4; --soft:#E4DADD; --muted:#A89FA3;
+  --pink:#D9A0AE; --green:#39FF14;
+  --serif:'Instrument Serif',Georgia,serif; --sans:'DM Sans',system-ui,sans-serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{box-sizing:border-box}
 html{scroll-behavior:smooth}
-@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
-.lbl{font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.14em; text-transform:uppercase}
-.neon{color:#A78BCE; text-shadow:0 0 18px rgba(167,139,206,0.22)}
-.chip{padding:5px 14px; border:1px solid #51465A; font-size:15px; border-radius:2px}
-.chip-lt{padding:5px 14px; border:1px solid #0D0B12; font-size:15px; border-radius:2px}
-.case{transition:box-shadow .2s ease, border-color .2s ease}
-.case:hover{border-color:#A78BCE; box-shadow:0 0 0 1px #A78BCE, 0 0 34px rgba(167,139,206,0.12)}
-@media (prefers-reduced-motion: reduce){.case{transition:none}}
-#lf-bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
-#top> :not(#lf-bg){position:relative;z-index:1}
-@media (prefers-reduced-motion:reduce){#lf-bg{opacity:.78}}
-
-/* Intent-to-action supervisory concept */
-.supervisor-section{background:rgba(13,11,18,.96);border-top:1px solid #393242;border-bottom:1px solid #393242;position:relative;z-index:1}
-.supervisor-wrap{max-width:1160px;margin:0 auto;padding:96px 24px;display:flex;flex-direction:column;gap:34px}
-.sup-heading{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px 48px}
-.sup-heading-copy{max-width:650px;display:flex;flex-direction:column;gap:12px}
-.sup-heading h2{margin:0;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(38px,5.2vw,64px);line-height:1}
-.sup-heading p{margin:0;max-width:31em;color:#D9D1E2;font-size:17px;line-height:1.6}
-.sup-demo{background:rgba(23,19,30,.97);border:1px solid #51465A;box-shadow:0 18px 60px rgba(0,0,0,.20);overflow:hidden}
-.sup-topline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:15px 20px;border-bottom:1px solid #393242;background:rgba(31,25,40,.85);font:11px 'JetBrains Mono',monospace;letter-spacing:.1em;color:#B9AFBF}
-.sup-live{display:inline-flex;align-items:center;gap:9px}
-.sup-live-dot{width:7px;height:7px;border-radius:50%;background:#91B6AC;box-shadow:0 0 10px rgba(145,182,172,.65)}
-.sup-state{padding:6px 10px;border:1px solid rgba(145,182,172,.4);color:#91B6AC;border-radius:2px}
-.sup-state.is-alert{color:#D6B98C;border-color:rgba(214,185,140,.55);background:rgba(214,185,140,.07)}
-.sup-state.is-approved{color:#91B6AC;border-color:rgba(145,182,172,.55)}
-.sup-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:14px;padding:14px}
-.sup-panel{min-width:0;padding:23px;background:#100D16;border:1px solid #393242}
-.sup-panel-kicker{font:10px 'JetBrains Mono',monospace;letter-spacing:.13em;color:#D6B98C;text-transform:uppercase}
-.sup-panel h3{margin:10px 0 15px;font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:27px;line-height:1.1;color:#F1ECF5}
-.sup-quote{margin:0;padding:15px 16px;border-left:2px solid #A78BCE;background:rgba(167,139,206,.07);font-family:'Instrument Serif',Georgia,serif;font-size:20px;line-height:1.35;color:#F1ECF5}
-.sup-boundaries{display:grid;grid-template-columns:1fr 1fr;gap:13px 18px;margin:20px 0 0}
-.sup-boundary{display:flex;flex-direction:column;gap:3px;min-width:0}
-.sup-boundary dt{font:10px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#8F8499}
-.sup-boundary dd{margin:0;color:#D9D1E2;font-size:13px;line-height:1.4;overflow-wrap:anywhere}
-.sup-meter-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 9px}
-.sup-meter-head span:first-child{font:11px 'JetBrains Mono',monospace;color:#B9AFBF;letter-spacing:.08em;text-transform:uppercase}
-.sup-meter-value{font:22px 'Instrument Serif',Georgia,serif;color:#91B6AC}
-.sup-meter-value.is-alert{color:#D6B98C}
-.sup-meter-track{height:8px;background:#292231;border-radius:20px;overflow:hidden}
-.sup-meter-fill{height:100%;width:96%;background:linear-gradient(90deg,#A78BCE,#91B6AC);border-radius:20px;transition:width .45s ease,background .3s ease}
-.sup-meter-fill.is-alert{background:linear-gradient(90deg,#A78BCE,#D6B98C)}
-.sup-diff{margin-top:21px;padding:14px 15px;border:1px solid #393242;background:rgba(167,139,206,.045)}
-.sup-diff-label{display:flex;align-items:center;gap:8px;font:10px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#B9AFBF}
-.sup-diff-label strong{color:#91B6AC;font-weight:500}
-.sup-diff-label strong.is-alert{color:#D6B98C}
-.sup-diff p{margin:9px 0 0;color:#E4DDEB;font-size:14px;line-height:1.55}
-.sup-diff small{display:block;margin-top:9px;color:#9B91A5;font-size:11px;line-height:1.45}
-.sup-lower{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:14px;padding:0 14px 14px}
-.sup-trace,.sup-inbox{min-width:0;padding:22px;background:#100D16;border:1px solid #393242}
-.sup-subhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
-.sup-subhead h3{margin:0;font:20px 'Instrument Serif',Georgia,serif;color:#F1ECF5}
-.sup-subhead span{font:10px 'JetBrains Mono',monospace;letter-spacing:.08em;color:#8F8499}
-.sup-trace-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.sup-trace-node{position:relative;min-height:84px;padding:11px 10px;text-align:left;color:#B9AFBF;background:#17121F;border:1px solid #393242;border-radius:2px;cursor:pointer;font:12px 'DM Sans',sans-serif;transition:border-color .2s,background .2s}
-.sup-trace-node:hover{border-color:#A78BCE}
-.sup-trace-node[aria-pressed="true"]{border-color:#A78BCE;background:rgba(167,139,206,.10);color:#F1ECF5;box-shadow:inset 0 2px #A78BCE}
-.sup-trace-node.is-drift{border-color:rgba(214,185,140,.75)}
-.sup-trace-node b{display:block;margin-bottom:8px;color:#D6B98C;font:10px 'JetBrains Mono',monospace}
-.sup-trace-node span{display:block;line-height:1.35}
-.sup-inspector{margin-top:13px;padding:13px 14px;background:rgba(167,139,206,.055);border-left:2px solid #A78BCE}
-.sup-inspector-label{font:10px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#B9AFBF}
-.sup-inspector p{margin:6px 0 0;font-size:13px;line-height:1.5;color:#D9D1E2}
-.sup-inbox{display:flex;flex-direction:column}
-.sup-inbox-card{flex:1;padding:15px;border:1px solid #393242;background:#17121F}
-.sup-inbox-tag{font:10px 'JetBrains Mono',monospace;letter-spacing:.1em;color:#91B6AC;text-transform:uppercase}
-.sup-inbox-tag.is-alert{color:#D6B98C}
-.sup-inbox-card h4{margin:9px 0 6px;font:22px 'Instrument Serif',Georgia,serif;color:#F1ECF5}
-.sup-inbox-card p{margin:0;color:#B9AFBF;font-size:13px;line-height:1.5}
-.sup-inbox-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.sup-btn{appearance:none;border:1px solid #675A73;border-radius:2px;padding:10px 13px;background:transparent;color:#F1ECF5;font:12px 'DM Sans',sans-serif;font-weight:700;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
-.sup-btn:hover{border-color:#A78BCE;background:rgba(167,139,206,.1)}
-.sup-btn:focus-visible,.sup-trace-node:focus-visible,.sup-range:focus-visible{outline:2px solid #D6B98C;outline-offset:3px}
-.sup-btn.primary{background:#A78BCE;border-color:#A78BCE;color:#0D0B12}
-.sup-btn.primary:hover{background:#B79DDB;border-color:#B79DDB}
-.sup-btn.gold{border-color:#D6B98C;color:#D6B98C}
-.sup-controls{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 14px 14px}
-.sup-control{padding:19px 21px;background:#100D16;border:1px solid #393242;min-width:0}
-.sup-control-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:11px}
-.sup-control label{font:11px 'JetBrains Mono',monospace;letter-spacing:.07em;text-transform:uppercase;color:#D6B98C}
-.sup-control output{color:#F1ECF5;font-size:13px;font-weight:700}
-.sup-range{display:block;width:100%;accent-color:#A78BCE;cursor:pointer}
-.sup-range-labels{display:flex;justify-content:space-between;gap:8px;margin-top:7px;color:#8F8499;font:9px 'JetBrains Mono',monospace;text-transform:uppercase}
-.sup-control p{margin:11px 0 0;color:#B9AFBF;font-size:12px;line-height:1.5}
-.sup-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:0 14px 14px}
-.sup-actions .sup-action-note{margin-left:auto;color:#8F8499;font:10px 'JetBrains Mono',monospace;letter-spacing:.04em}
-.sup-footnote{margin:0;color:#8F8499;font:11px 'JetBrains Mono',monospace;line-height:1.6}
+body{margin:0; background:var(--bg); color:var(--text); font-family:var(--sans); font-size:17px; line-height:1.65}
+a{color:inherit}
+a:hover{opacity:.75}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--green); outline-offset:3px}
 [hidden]{display:none!important}
-@media(max-width:760px){.sup-grid,.sup-lower,.sup-controls{grid-template-columns:1fr}.sup-trace-list{grid-template-columns:repeat(2,minmax(0,1fr))}.supervisor-wrap{padding:72px 18px}.sup-actions .sup-action-note{flex-basis:100%;margin-left:0}}
-@media(max-width:420px){.sup-panel,.sup-trace,.sup-inbox{padding:17px}.sup-grid,.sup-lower,.sup-controls{padding-left:9px;padding-right:9px}.sup-boundaries{grid-template-columns:1fr 1fr}.sup-trace-node{min-height:78px;padding:9px 8px}}
-@media(prefers-reduced-motion:reduce){.sup-meter-fill,.sup-trace-node,.sup-btn{transition:none}}
 
+#top{position:relative; z-index:0; min-height:100vh}
+#lf-bg{position:fixed; left:0; top:0; width:100%; height:100%; z-index:-1; pointer-events:none; display:block}
 
-.site-header{position:relative;z-index:2;max-width:1160px;margin:0 auto;padding:25px 24px;display:flex;align-items:center;justify-content:space-between;gap:24px}.site-header .brand{font:24px 'Instrument Serif',Georgia,serif;color:#F1ECF5;text-decoration:none;white-space:nowrap}.site-header nav{display:flex;align-items:center;justify-content:flex-end;gap:clamp(12px,2.2vw,28px);flex-wrap:wrap}.site-header nav a{font:12px 'JetBrains Mono',monospace;letter-spacing:.04em;color:#D9D1E2;text-decoration:none}.site-header nav a:hover{color:#D6B98C;opacity:1}.page-footer{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:28px 24px 42px;color:#B9AFBF;font:12px 'JetBrains Mono',monospace;display:flex;justify-content:space-between;gap:16px}.page-footer a{color:#D6B98C;text-decoration:none}@media(max-width:700px){.site-header{align-items:flex-start;flex-direction:column;padding:20px}.site-header nav{justify-content:flex-start;gap:12px 18px}.page-footer{padding:24px 20px;flex-direction:column}}</style>
+.wrap{max-width:1160px; margin:0 auto; padding-left:24px; padding-right:24px}
+.lbl{font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase}
+.glow{color:var(--green); text-shadow:0 0 18px rgba(57,255,20,.5)}
+
+/* Header, matching the rest of the portfolio */
+.site-header{border-bottom:1px solid var(--line)}
+.site-header .wrap{padding-top:18px; padding-bottom:18px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px 28px}
+.brand{font-family:var(--mono); font-size:15px; letter-spacing:.14em; text-decoration:none}
+.brand span{color:var(--pink)}
+.site-header nav{display:flex; flex-wrap:wrap; align-items:center; gap:8px 26px; font-size:15px}
+.site-header nav a{text-decoration:none}
+.site-header nav a[aria-current="page"]{color:var(--pink); text-decoration:underline; text-decoration-color:var(--green); text-underline-offset:6px; text-decoration-thickness:2px}
+.site-header nav a.pill{padding:5px 14px; border:1px solid var(--line-strong); border-radius:2px}
+
+/* Intro */
+.hero{padding-top:88px; padding-bottom:56px; display:flex; flex-direction:column; gap:22px}
+.hero .lbl{color:var(--pink)}
+.hero h1{margin:0; max-width:12em; text-wrap:balance; font-family:var(--serif); font-weight:400; font-size:clamp(44px,7vw,92px); line-height:.98; letter-spacing:-.01em}
+.hero h1 em{font-style:italic}
+.hero p{margin:0; max-width:36em; font-size:20px; line-height:1.5; color:var(--soft)}
+
+/* Projects */
+.projects{padding-bottom:72px; display:flex; flex-wrap:wrap; gap:24px}
+.case{flex:1 1 440px; min-width:0; padding:32px; background:rgba(20,18,20,.94); border:1px solid #3A2F34; border-top:2px solid var(--pink); display:flex; flex-direction:column; gap:22px; transition:border-color .2s ease, box-shadow .2s ease}
+.case:hover{border-color:var(--green); box-shadow:0 0 0 1px var(--green), 0 0 32px rgba(57,255,20,.18)}
+.case.featured{flex-basis:100%}
+.case .lbl{color:var(--pink)}
+.case h2{margin:0; font-family:var(--serif); font-weight:400; font-size:34px; line-height:1.05}
+.case.featured h2{font-size:clamp(32px,4.4vw,52px)}
+.case .summary{margin:0; font-size:17px; color:var(--soft); max-width:36em}
+.arc{display:flex; flex-wrap:wrap; gap:18px 40px}
+.arc div{flex:1 1 280px; min-width:0}
+.arc b{display:block; margin-bottom:4px; font:500 12px var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+.arc .then b{color:var(--green)}
+.arc p{margin:0; font-size:16px; color:var(--soft)}
+.tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:auto}
+.tag{padding:3px 12px; border:1px solid var(--line-strong); font-size:14px; border-radius:2px; color:var(--soft)}
+
+details.more{border-top:1px solid var(--line); padding-top:16px}
+details.more summary{list-style:none; cursor:pointer; display:inline-flex; align-items:center; gap:10px; font:500 12px var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--pink)}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:'+'; color:var(--green); font-size:16px; line-height:1}
+details.more[open] summary::after{content:'\2212'}
+.detail-grid{margin-top:18px; display:flex; flex-wrap:wrap; gap:20px 40px}
+.detail-grid div{flex:1 1 260px; min-width:0}
+.detail-grid dt{margin:0 0 4px; font:500 11px var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--muted)}
+.detail-grid dd{margin:0; font-size:15px; color:var(--soft)}
+.detail-grid dl{display:contents; margin:0}
+.proof{display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; font-size:15px; color:var(--soft)}
+.proof a{color:var(--green); font-weight:500}
+
+/* Also built */
+.also{position:relative; padding-top:36px; padding-bottom:88px; display:flex; flex-direction:column; gap:20px}
+.also::before{content:''; position:absolute; top:0; left:24px; right:24px; height:1px; background:var(--line)}
+.also .lbl{color:var(--muted)}
+.also ul{list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:18px 40px}
+.also li{flex:1 1 260px; min-width:0; font-size:16px; color:var(--soft)}
+.also li strong{color:var(--text); font-weight:500}
+
+/* Footer */
+.page-footer{border-top:1px solid var(--line)}
+.page-footer .wrap{padding-top:26px; padding-bottom:36px; display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px 24px; font:12px var(--mono); color:var(--muted)}
+.page-footer a{color:var(--pink); text-decoration:none}
+.hero p.hint{margin:0; max-width:44em; font:12px/1.6 var(--mono); letter-spacing:.06em; color:var(--muted)}
+
+@media (max-width:700px){
+  .hero{padding-top:56px}
+  .case{padding:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .case{transition:none}
+}
+</style>
 </head>
-<body><div id="top"><canvas aria-hidden="true" id="lf-bg"></canvas><header class="site-header"><a aria-label="Sreelakshmi home" class="brand" href="index.html">SKB<span class="neon">.</span></a><nav aria-label="Main navigation"><a href="work.html">Work</a><a href="drift-lab.html">Drift lab</a><a href="about.html">About</a><a href="toolkit.html">Toolkit</a><a href="contact.html">Contact</a><a href="https://github.com/Sreelakshmi-KB" rel="noreferrer" target="_blank">GitHub ↗</a><a href="https://www.linkedin.com/in/sreelakshmi03" rel="noreferrer" target="_blank">LinkedIn ↗</a></nav></header><section id="work">
-<div style="max-width:1160px; margin:0 auto; padding:96px 24px; display:flex; flex-direction:column; gap:48px">
-<div style="display:flex; flex-direction:column; gap:14px">
-<div class="lbl neon">Selected engineering work</div>
-<h2 style="margin:0; font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:clamp(38px, 5.4vw, 64px); line-height:1">Things I've built and investigated.</h2>
+<body>
+<div id="top">
+<canvas id="lf-bg" aria-hidden="true"></canvas>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html" aria-label="Sreelakshmi home">SKB<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="work.html" aria-current="page">Work</a>
+      <a href="drift-lab.html">Drift lab</a>
+      <a href="about.html">About</a>
+      <a href="toolkit.html">Toolkit</a>
+      <a href="contact.html">Contact</a>
+      <a class="pill" href="https://github.com/Sreelakshmi-KB" rel="noreferrer" target="_blank">GitHub ↗</a>
+      <a class="pill" href="https://www.linkedin.com/in/sreelakshmi03" rel="noreferrer" target="_blank">LinkedIn ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="wrap hero">
+    <div class="lbl">Chapter IV · Back, differently</div>
+    <h1>Same problem, a <em class="glow">different way in.</em></h1>
+    <p>Selected work in agentic AI evaluation, drift monitoring and backend systems. Each project starts with how I first approached it, then what changed.</p>
+    <p class="hint">The line behind this page rushes, gets lost, and finds another way back. Click anywhere to move its destination.</p>
+  </section>
+
+  <section class="wrap projects" aria-label="Selected projects">
+
+    <article class="case featured">
+      <div style="display:flex; flex-direction:column; gap:10px">
+        <div class="lbl">Research and prototyping · Agentic drift</div>
+        <h2>Agentic AI drift monitoring</h2>
+        <p class="summary">Working out how to tell when an AI agent's behaviour has changed, not just its answers.</p>
+      </div>
+      <div class="arc">
+        <div class="first"><b>First</b><p>I treated drift as an output problem, the way monitors built for traditional ML do.</p></div>
+        <div class="then"><b>Then</b><p>I looked at how agents decide. Behaviour shows up in the trace, so I made OpenTelemetry-level instrumentation the basis.</p></div>
+      </div>
+      <div class="tags"><span class="tag">Python</span><span class="tag">OpenTelemetry</span><span class="tag">Langfuse</span><span class="tag">Statistics</span></div>
+      <details class="more">
+        <summary>The details</summary>
+        <dl class="detail-grid">
+          <div><dt>The problem</dt><dd>Drift monitors built for traditional ML watch outputs. An agent can change how it decides while its final answers still look fine.</dd></div>
+          <div><dt>My contribution</dt><dd>Mapped 43 drift metrics against IBM watsonx, Langfuse, Instana, Arize Phoenix and DeepEval. Built a taxonomy of 20 drift types in four categories, paired with statistical detection methods, and a dashboard prototype.</dd></div>
+          <div><dt>Key decision</dt><dd>Treat behavioural drift as a trace problem, and keep it separate from output-level drift.</dd></div>
+          <div><dt>Outcome</dt><dd>Corrected an earlier team conclusion, and presented the taxonomy, detection methods and tooling comparison to the team.</dd></div>
+        </dl>
+        <p class="proof" style="margin:18px 0 0"><span class="lbl" style="color:var(--muted)">Proof</span> Coverage tables and team presentation (internal to IBM)</p>
+      </details>
+    </article>
+
+    <article class="case">
+      <div style="display:flex; flex-direction:column; gap:10px">
+        <div class="lbl">Backend · Evaluation service</div>
+        <h2>A dataset API for agent evaluation</h2>
+        <p class="summary">A Quarkus backend for managing the datasets behind agent evaluation.</p>
+      </div>
+      <div class="arc">
+        <div class="first"><b>First</b><p>I was building a service in Quarkus with no Quarkus or Maven experience.</p></div>
+        <div class="then"><b>Then</b><p>I wrote the API contract first, and tested it against real WireMock HTTP stubs.</p></div>
+      </div>
+      <div class="tags"><span class="tag">Java</span><span class="tag">Quarkus</span><span class="tag">OpenAPI</span></div>
+      <details class="more">
+        <summary>The details</summary>
+        <dl class="detail-grid">
+          <div><dt>The problem</dt><dd>Evaluation needed a service that manages datasets on top of Langfuse.</dd></div>
+          <div><dt>My contribution</dt><dd>Scaffolded the service from scratch and built the dataset management API: contract-first OpenAPI, four endpoints, DTOs, and unit and integration tests.</dd></div>
+          <div><dt>Key decisions</dt><dd>Contract-first design. Real WireMock stubs instead of hand-rolled mocks. Configuration through environment variables, not empty production placeholders.</dd></div>
+          <div><dt>Outcome</dt><dd>A clean build and test run, and a reviewed pull request. Feedback from a Quarkiverse maintainer is still shaping the design.</dd></div>
+        </dl>
+        <p class="proof" style="margin:18px 0 0"><span class="lbl" style="color:var(--muted)">Proof</span> Internal repository and pull request</p>
+      </details>
+    </article>
+
+    <article class="case">
+      <div style="display:flex; flex-direction:column; gap:10px">
+        <div class="lbl">Open source · Debugging</div>
+        <h2>Tracing a build break upstream</h2>
+        <p class="summary">Following a failing build to its root cause, then reporting it to the project.</p>
+      </div>
+      <div class="arc">
+        <div class="first"><b>First</b><p>My build failed on Quarkus 3.38 with a ClassNotFoundException.</p></div>
+        <div class="then"><b>Then</b><p>I traced it to a renamed class, filed it upstream, and fixed my build by upgrading to 1.7.0.</p></div>
+      </div>
+      <p class="proof" style="margin:0"><span class="lbl" style="color:var(--muted)">Proof</span> <a href="https://github.com/quarkiverse/quarkus-wiremock/issues/283" rel="noreferrer" target="_blank">quarkus-wiremock issue 283 ↗</a></p>
+      <div class="tags"><span class="tag">Quarkus</span><span class="tag">Maven</span></div>
+      <details class="more">
+        <summary>The details</summary>
+        <dl class="detail-grid">
+          <div><dt>The problem</dt><dd>Adding quarkus-wiremock-test to a Quarkus 3.38 project failed the build.</dd></div>
+          <div><dt>My contribution</dt><dd>Found that a configuration class had been renamed between Quarkus 3.33 and 3.38, raised it in the Quarkus support channel and filed a public issue.</dd></div>
+          <div><dt>Key decision</dt><dd>Find the cause before choosing a fix, then upgrade instead of working around it.</dd></div>
+          <div><dt>Outcome</dt><dd>Build fixed by the upgrade, with the incompatibility on record upstream for other users.</dd></div>
+        </dl>
+      </details>
+    </article>
+
+  </section>
+
+  <section class="wrap also" aria-label="Also built">
+    <div class="lbl">Also built</div>
+    <ul>
+      <li><strong>A drift detection dashboard.</strong> An interactive prototype with synthetic agent traces and real-time charts.</li>
+      <li><strong>KubeGuard.</strong> A hackathon incident-response agent for OpenShift and Kubernetes, integrated with watsonx Orchestrate.</li>
+      <li><strong>An AI feature lab.</strong> A local playground built on Ollama for testing AI features.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="page-footer">
+  <div class="wrap">
+    <span>© 2026 Sreelakshmi K B</span>
+    <a href="index.html">Back to home ↑</a>
+  </div>
+</footer>
 </div>
-<div style="display:flex; flex-wrap:wrap; gap:24px">
-<article class="case" style="flex:1 1 100%; min-width:0; box-sizing:border-box; padding:32px; background:rgba(23,19,30,0.96); border:1px solid #393242; border-top:2px solid #A78BCE; display:flex; flex-direction:column; gap:24px">
-<div style="display:flex; flex-direction:column; gap:10px">
-<div class="lbl" style="color:#D6B98C">Research and prototyping · Agentic drift</div>
-<h3 style="margin:0; font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:clamp(30px, 4vw, 44px); line-height:1.05">Agentic AI drift monitoring</h3>
-<p style="margin:0; font-size:18px; color:#D9D1E2; max-width:40em">Working out how to tell when an AI agent's behaviour has changed, not just its answers.</p>
-</div>
-<div style="display:flex; flex-wrap:wrap; gap:24px 40px">
-<div style="flex:1 1 300px; min-width:0; display:flex; flex-direction:column; gap:6px">
-<div class="lbl" style="color:#B9AFBF">The problem</div>
-<p style="margin:0; font-size:16px; color:#D9D1E2">Drift monitors built for traditional ML watch outputs. An agent can change how it decides while its final answers still look fine.</p>
-</div>
-<div style="flex:1 1 300px; min-width:0; display:flex; flex-direction:column; gap:6px">
-<div class="lbl" style="color:#B9AFBF">My contribution</div>
-<p style="margin:0; font-size:16px; color:#D9D1E2">Mapped 43 drift metrics against IBM watsonx, Langfuse, Instana, Arize Phoenix and DeepEval. Built a taxonomy of 20 drift types in four categories, paired with statistical detection methods, and a dashboard prototype.</p>
-</div>
-<div style="flex:1 1 300px; min-width:0; display:flex; flex-direction:column; gap:6px">
-<div class="lbl" style="color:#B9AFBF">Key decision</div>
-<p style="margin:0; font-size:16px; color:#D9D1E2">Treat behavioural drift as a trace problem. Detecting it needs OpenTelemetry-level instrumentation, so I kept it separate from output-level drift.</p>
-</div>
-<div style="flex:1 1 300px; min-width:0; display:flex; flex-direction:column; gap:6px">
-<div class="lbl" style="color:#B9AFBF">Outcome</div>
-<p style="margin:0; font-size:16px; color:#D9D1E2">Corrected an earlier team conclusion, and presented the taxonomy, detection methods and tooling comparison to the team.</p>
-</div>
-</div>
-<div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px; padding-top:20px; border-top:1px solid #302A38">
-<span class="lbl" style="color:#B9AFBF">Proof</span>
-<span style="font-size:15px; color:#D9D1E2">Coverage tables and team presentation (internal to IBM)</span>
-<span style="flex:1 1 20px"></span>
-<span class="chip">Python</span>
-<span class="chip">OpenTelemetry</span>
-<span class="chip">Langfuse</span>
-<span class="chip">Statistics</span>
-</div>
-</article>
-<article class="case" style="flex:1 1 440px; min-width:0; box-sizing:border-box; padding:32px; background:rgba(23,19,30,0.96); border:1px solid #393242; border-top:2px solid #A78BCE; display:flex; flex-direction:column; gap:20px">
-<div style="display:flex; flex-direction:column; gap:10px">
-<div class="lbl" style="color:#D6B98C">Backend · Evaluation service</div>
-<h3 style="margin:0; font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:34px; line-height:1.05">A dataset API for agent evaluation</h3>
-<p style="margin:0; font-size:17px; color:#D9D1E2">A Quarkus backend for managing the datasets behind agent evaluation.</p>
-</div>
-<div style="display:flex; flex-direction:column; gap:6px">
-<div class="lbl" style="color:#B9AFBF">The problem</div>
-<p style="margin:0; font-size:16px; color:#D9D1E2">Evaluation needed a service that manages datasets on top of Langfuse, and I was building it with no prior Quarkus or Maven experience.</p>
-</div>
-<div style="display:flex; flex-direction:column; gap:6px">
-<div class="lbl" style="color:#B9AFBF">My contribution</div>
-<p style="margin:0; font-size:16px; color:#D9D1E2">Scaffolded the service from scratch and built the dataset management API: contract-first OpenAPI, four endpoints, DTOs, and unit and integration tests.</p>
-</div>
-<div style="display:flex; flex-direction:column; gap:6px">
-<div class="lbl" style="color:#B9AFBF">Key decisions</div>
-<p style="margin:0; font-size:16px; color:#D9D1E2">Contract-first API design. Integration tests against real WireMock HTTP stubs instead of hand-rolled mocks. Configuration through environment variables, not empty production placeholders.</p>
-</div>
-<div style="display:flex; flex-direction:column; gap:6px">
-<div class="lbl" style="color:#B9AFBF">Outcome</div>
-<p style="margin:0; font-size:16px; color:#D9D1E2">A clean build and test run, and a reviewed pull request. Feedback from a Quarkiverse maintainer is still shaping the design.</p>
-</div>
-<div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:auto; padding-top:20px; border-top:1px solid #302A38">
-<span class="lbl" style="color:#B9AFBF">Proof</span>
-<span style="font-size:15px; color:#D9D1E2">Internal repository and pull request</span>
-<span style="flex:1 1 20px"></span>
-<span class="chip">Java</span>
-<span class="chip">Quarkus</span>
-<span class="chip">OpenAPI</span>
-<span class="chip">WireMock</span>
-</div>
-</article>
-<article class="case" style="flex:1 1 440px; min-width:0; box-sizing:border-box; padding:32px; background:rgba(23,19,30,0.96); border:1px solid #393242; border-top:2px solid #A78BCE; display:flex; flex-direction:column; gap:20px">
-<div style="display:flex; flex-direction:column; gap:10px">
-<div class="lbl" style="color:#D6B98C">Open source · Debugging</div>
-<h3 style="margin:0; font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:34px; line-height:1.05">Tracing a build break upstream</h3>
-<p style="margin:0; font-size:17px; color:#D9D1E2">Following a failing build to its root cause, then reporting it to the project.</p>
-</div>
-<div style="display:flex; flex-direction:column; gap:6px">
-<div class="lbl" style="color:#B9AFBF">The problem</div>
-<p style="margin:0; font-size:16px; color:#D9D1E2">Adding quarkus-wiremock-test to a Quarkus 3.38 project failed the build with a ClassNotFoundException.</p>
-</div>
-<div style="display:flex; flex-direction:column; gap:6px">
-<div class="lbl" style="color:#B9AFBF">My contribution</div>
-<p style="margin:0; font-size:16px; color:#D9D1E2">Found that a configuration class had been renamed between Quarkus 3.33 and 3.38, raised it in the Quarkus support channel and filed a public issue.</p>
-</div>
-<div style="display:flex; flex-direction:column; gap:6px">
-<div class="lbl" style="color:#B9AFBF">Key decision</div>
-<p style="margin:0; font-size:16px; color:#D9D1E2">Find the cause before choosing a fix, then upgrade to quarkus-wiremock-test 1.7.0 instead of working around it.</p>
-</div>
-<div style="display:flex; flex-direction:column; gap:6px">
-<div class="lbl" style="color:#B9AFBF">Outcome</div>
-<p style="margin:0; font-size:16px; color:#D9D1E2">Build fixed by the upgrade, with the incompatibility on record upstream for other users.</p>
-</div>
-<div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:auto; padding-top:20px; border-top:1px solid #302A38">
-<span class="lbl" style="color:#B9AFBF">Proof</span>
-<a href="https://github.com/quarkiverse/quarkus-wiremock/issues/283" style="color:#A78BCE; font-weight:500; font-size:15px">quarkus-wiremock issue 283 ↗</a>
-<span style="flex:1 1 20px"></span>
-<span class="chip">Quarkus</span>
-<span class="chip">Maven</span>
-</div>
-</article>
-</div>
-<div style="display:flex; flex-direction:column; gap:18px; padding-top:28px; border-top:1px solid #302A38">
-<div class="lbl" style="color:#B9AFBF">Also built</div>
-<div style="display:flex; flex-wrap:wrap; gap:16px 40px">
-<div style="flex:1 1 260px; min-width:0; font-size:16px; color:#D9D1E2"><strong style="color:#F1ECF5">A drift detection dashboard.</strong> An interactive prototype with synthetic agent traces and real-time charts.</div>
-<div style="flex:1 1 260px; min-width:0; font-size:16px; color:#D9D1E2"><strong style="color:#F1ECF5">KubeGuard.</strong> A hackathon incident-response agent for OpenShift and Kubernetes, integrated with watsonx Orchestrate.</div>
-<div style="flex:1 1 260px; min-width:0; font-size:16px; color:#D9D1E2"><strong style="color:#F1ECF5">An AI feature lab.</strong> A local playground built on Ollama for testing AI features.</div>
-</div>
-</div>
-</div>
-</section><footer class="page-footer"><span>© 2026 Sreelakshmi K B</span><a href="index.html">Back to home ↑</a></footer></div><script>
+
+<script>
 (function () {
-  'use strict';
-  var canvas = document.getElementById('lf-bg');
-  if (!canvas || !canvas.getContext) return;
-  var ctx = canvas.getContext('2d', { alpha: true });
-  if (!ctx) return;
+  var host = document.getElementById('lf-bg');
+  if (!host || !host.getContext) return;
+  (function (canvas) {
+var ctx = canvas.getContext('2d');
+var W = 0, H = 0, raf = 0, last = 0;
+var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+var COL = { rush: '247,243,244', lost: '217,160,174', back: '57,255,20' };
+var trail = [];
+var pos = { x: 0, y: 0 };
+var goal = { x: 0, y: 0 };
+var head = 0, phase = 'rush', t = 0, travelled = 0, lostAfter = 0, lostDur = 5, spin = 1, ph = 0;
+var p0 = { x: 0, y: 0 }, p1 = { x: 0, y: 0 }, p2 = { x: 0, y: 0 };
+var u = 0, fade = 1;
 
-  var W = 0, H = 0, dpr = 1, raf = 0, last = 0, time = 0;
-  var reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  var particles = [];
-  var pointer = { x: -1000, y: -1000, px: -1000, py: -1000, vx: 0, vy: 0, active: false };
-  var pulses = [];
-  var palette = [
-    { rgb: '167,139,206', weight: 0.72 },   // Amethyst
-    { rgb: '214,185,140', weight: 0.28 }   // Champagne
-  ];
-  var influenceRadius = 210;
+function rnd(a, b) { return a + Math.random() * (b - a); }
 
-  function rand(min, max) { return min + Math.random() * (max - min); }
-  function clamp(v, min, max) { return Math.max(min, Math.min(max, v)); }
+function size() {
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  W = window.innerWidth;
+  H = window.innerHeight;
+  canvas.width = Math.round(W * dpr);
+  canvas.height = Math.round(H * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
 
-  function makeParticle() {
-    var pick = Math.random() < palette[0].weight ? palette[0] : palette[1];
-    var x = rand(0, W), y = rand(0, H);
-    return {
-      x: x, y: y,
-      px: x, py: y,
-      vx: rand(-0.35, 0.35), vy: rand(-0.35, 0.35),
-      phase: rand(0, Math.PI * 2),
-      speed: rand(0.45, 1.15),
-      size: rand(0.7, 1.8),
-      alpha: rand(0.26, 0.78),
-      rgb: pick.rgb
-    };
+function dist(a, b) { return Math.hypot(b.x - a.x, b.y - a.y); }
+
+function pickGoal() {
+  for (var i = 0; i < 24; i++) {
+    goal = { x: rnd(0.1 * W, 0.9 * W), y: rnd(0.12 * H, 0.88 * H) };
+    if (dist(pos, goal) > 0.4 * Math.min(W, H)) break;
   }
+}
 
-  function resize() {
-    var oldW = W || window.innerWidth;
-    var oldH = H || window.innerHeight;
-    W = Math.max(1, window.innerWidth);
-    H = Math.max(1, window.innerHeight);
-    dpr = Math.min(window.devicePixelRatio || 1, 1.7);
-    canvas.width = Math.round(W * dpr);
-    canvas.height = Math.round(H * dpr);
-    canvas.style.width = W + 'px';
-    canvas.style.height = H + 'px';
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var count = clamp(Math.round((W * H) / 10500), W < 700 ? 64 : 100, W < 700 ? 105 : 178);
-    if (!particles.length) {
-      for (var i = 0; i < count; i++) particles.push(makeParticle());
-    } else {
-      particles.forEach(function (p) {
-        p.x = clamp(p.x / oldW * W, 0, W);
-        p.y = clamp(p.y / oldH * H, 0, H);
-        p.px = p.x; p.py = p.y;
-      });
-      while (particles.length < count) particles.push(makeParticle());
-      if (particles.length > count) particles.length = count;
+// Leave from where we are, heading straight for the goal.
+function launch() {
+  trail = [];
+  fade = 1;
+  phase = 'rush';
+  t = 0;
+  travelled = 0;
+  lostAfter = dist(pos, goal) * rnd(0.3, 0.5);
+  head = Math.atan2(goal.y - pos.y, goal.x - pos.x);
+}
+
+function push(kind) {
+  var l = trail[trail.length - 1];
+  if (!l || Math.hypot(pos.x - l.x, pos.y - l.y) > 2) {
+    trail.push({ x: pos.x, y: pos.y, p: kind });
+    if (trail.length > 700) trail.shift();
+  }
+}
+
+function turnToward(a, dt, rate) {
+  var d = Math.atan2(Math.sin(a - head), Math.cos(a - head));
+  head += (d < 0 ? -1 : 1) * Math.min(Math.abs(d), rate * dt);
+}
+
+function step(dt) {
+  var s;
+  if (phase === 'rush') {
+    // Fast and straight at the goal.
+    turnToward(Math.atan2(goal.y - pos.y, goal.x - pos.x), dt, 6);
+    s = 380 * dt;
+    pos.x += Math.cos(head) * s;
+    pos.y += Math.sin(head) * s;
+    travelled += s;
+    push('rush');
+    if (travelled > lostAfter) {
+      phase = 'lost';
+      t = 0;
+      lostDur = rnd(4.5, 6.5);
+      spin = Math.random() < 0.5 ? -1 : 1;
+      ph = rnd(0, 6.28);
     }
-    influenceRadius = W < 700 ? 155 : 210;
-    ctx.clearRect(0, 0, W, H);
-    paint(0);
+  } else if (phase === 'lost') {
+    // Circling, doubling back, drifting off course.
+    t += dt;
+    head += (2.4 * Math.sin(t * 0.9 + ph) + 0.9 * spin) * dt;
+    s = 230 * dt;
+    pos.x += Math.cos(head) * s;
+    pos.y += Math.sin(head) * s;
+    if (pos.x < 60 || pos.x > W - 60 || pos.y < 60 || pos.y > H - 60) {
+      turnToward(Math.atan2(H / 2 - pos.y, W / 2 - pos.x), dt, 3);
+    }
+    push('lost');
+    if (t > lostDur) {
+      // Stop pushing the same way. Take a curved route to the same goal.
+      phase = 'back';
+      u = 0;
+      p0 = { x: pos.x, y: pos.y };
+      p2 = { x: goal.x, y: goal.y };
+      var side = Math.random() < 0.5 ? -1 : 1;
+      var dx = p2.x - p0.x, dy = p2.y - p0.y;
+      p1 = {
+        x: (p0.x + p2.x) / 2 - dy * 0.45 * side,
+        y: (p0.y + p2.y) / 2 + dx * 0.45 * side
+      };
+      p1.x = Math.min(Math.max(p1.x, 40), W - 40);
+      p1.y = Math.min(Math.max(p1.y, 40), H - 40);
+    }
+  } else if (phase === 'back') {
+    u += dt / 2.6;
+    var k = Math.min(u, 1);
+    var e = k < 0.5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+    var q = 1 - e;
+    pos.x = q * q * p0.x + 2 * q * e * p1.x + e * e * p2.x;
+    pos.y = q * q * p0.y + 2 * q * e * p1.y + e * e * p2.y;
+    push('back');
+    if (u >= 1) { phase = 'rest'; t = 0; }
+  } else if (phase === 'rest') {
+    t += dt;
+    if (t > 1.8) phase = 'fade';
+  } else {
+    fade -= dt / 1.4;
+    if (fade <= 0) {
+      pickGoal();
+      launch();
+    }
   }
+}
 
-  // A smooth, deterministic flow field: coordinated motion with local variation.
-  function flowAngle(x, y, phase) {
-    return Math.sin(y * 0.0031 + time * 0.23 + phase) * 0.82
-      + Math.cos(x * 0.0023 - time * 0.17 + phase * 0.7) * 0.48
-      + Math.sin((x + y) * 0.0014 + phase * 1.8) * 0.28;
+function draw() {
+  ctx.clearRect(0, 0, W, H);
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  var n = trail.length;
+  for (var i = 1; i < n; i++) {
+    var a = trail[i - 1], b = trail[i];
+    var f = i / n;
+    ctx.strokeStyle = 'rgba(' + COL[b.p] + ',' + ((0.08 + 0.5 * f * f) * fade).toFixed(3) + ')';
+    ctx.lineWidth = b.p === 'lost' ? 1.3 : 1.8;
+    ctx.beginPath();
+    ctx.moveTo(a.x, a.y);
+    ctx.lineTo(b.x, b.y);
+    ctx.stroke();
   }
-
-  function applyPointerForce(p, dt) {
-    if (!pointer.active) return;
-    var dx = p.x - pointer.x;
-    var dy = p.y - pointer.y;
-    var dist2 = dx * dx + dy * dy;
-    var radius2 = influenceRadius * influenceRadius;
-    if (dist2 > radius2 * 2.3) return;
-    var dist = Math.sqrt(dist2) || 0.001;
-    var falloff = Math.exp(-dist2 / (radius2 * 0.58));
-    var nx = dx / dist, ny = dy / dist;
-
-    // The cursor is a moving perturbation: a gentle outward pressure plus a vortex.
-    var pressure = 7.4 * falloff;
-    var swirl = 5.8 * falloff;
-    p.vx += (nx * pressure - ny * swirl + pointer.vx * 0.014 * falloff) * dt;
-    p.vy += (ny * pressure + nx * swirl + pointer.vy * 0.014 * falloff) * dt;
-  }
-
-  function update(dt) {
-    time += dt;
-    pointer.vx *= Math.pow(0.055, dt);
-    pointer.vy *= Math.pow(0.055, dt);
-
-    particles.forEach(function (p) {
-      p.px = p.x; p.py = p.y;
-      var a = flowAngle(p.x, p.y, p.phase);
-      var desiredX = Math.cos(a) * p.speed;
-      var desiredY = Math.sin(a) * p.speed;
-      p.vx += (desiredX - p.vx) * Math.min(1, dt * 1.9);
-      p.vy += (desiredY - p.vy) * Math.min(1, dt * 1.9);
-      applyPointerForce(p, dt);
-      var maxSpeed = 3.2;
-      var speed = Math.hypot(p.vx, p.vy);
-      if (speed > maxSpeed) { p.vx *= maxSpeed / speed; p.vy *= maxSpeed / speed; }
-      p.x += p.vx * 48 * dt;
-      p.y += p.vy * 48 * dt;
-      if (p.x < -12) p.x = W + 12;
-      if (p.x > W + 12) p.x = -12;
-      if (p.y < -12) p.y = H + 12;
-      if (p.y > H + 12) p.y = -12;
-    });
-
-    pulses = pulses.filter(function (pulse) {
-      pulse.age += dt;
-      return pulse.age < 1.25;
-    });
-  }
-
-  function paint(dt) {
-    // A translucent wash lets trails fade organically instead of disappearing at once.
-    ctx.fillStyle = 'rgba(13,11,18,0.115)';
-    ctx.fillRect(0, 0, W, H);
-
-    // Subtle proximity links make the particles read as a distributed agent system.
-    var linksDrawn = 0;
-    for (var i = 0; i < particles.length && linksDrawn < 260; i++) {
-      var a = particles[i];
-      for (var j = i + 1; j < particles.length && linksDrawn < 260; j++) {
-        var b = particles[j];
-        var dx = a.x - b.x, dy = a.y - b.y;
-        var d2 = dx * dx + dy * dy;
-        if (d2 < 57 * 57) {
-          var alpha = (1 - Math.sqrt(d2) / 57) * 0.105;
-          ctx.strokeStyle = 'rgba(167,139,206,' + alpha.toFixed(3) + ')';
-          ctx.lineWidth = 0.65;
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-          linksDrawn++;
-        }
+  // The destination.
+  ctx.strokeStyle = 'rgba(247,243,244,' + (0.5 * fade) + ')';
+  ctx.lineWidth = 1.2;
+  ctx.beginPath();
+  ctx.arc(goal.x, goal.y, 9, 0, 6.2832);
+  ctx.stroke();
+  ctx.shadowColor = 'rgba(57,255,20,0.9)';
+  ctx.shadowBlur = 14;
+  ctx.fillStyle = 'rgba(57,255,20,' + (0.95 * fade) + ')';
+  ctx.beginPath();
+  ctx.arc(goal.x, goal.y, 3, 0, 6.2832);
+  ctx.fill();
+  ctx.shadowBlur = 0;
+  if (phase === 'rest') {
+    for (var r = 0; r < 2; r++) {
+      var rk = t - r * 0.35;
+      if (rk > 0) {
+        ctx.strokeStyle = 'rgba(57,255,20,' + Math.max(0, 0.6 * (1 - rk / 1.4)) + ')';
+        ctx.beginPath();
+        ctx.arc(goal.x, goal.y, 9 + rk * 70, 0, 6.2832);
+        ctx.stroke();
       }
     }
-
-    particles.forEach(function (p) {
-      var dx = p.x - p.px, dy = p.y - p.py;
-      if (Math.abs(dx) + Math.abs(dy) > 0.1) {
-        ctx.strokeStyle = 'rgba(' + p.rgb + ',' + (p.alpha * 0.34) + ')';
-        ctx.lineWidth = p.size * 0.75;
-        ctx.beginPath(); ctx.moveTo(p.px, p.py); ctx.lineTo(p.x, p.y); ctx.stroke();
-      }
-      ctx.fillStyle = 'rgba(' + p.rgb + ',' + p.alpha + ')';
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2); ctx.fill();
-    });
-
-    // Click/tap ripples are optional extra perturbations; pointer movement is the main control.
-    pulses.forEach(function (pulse) {
-      var k = pulse.age / 1.25;
-      ctx.strokeStyle = 'rgba(214,185,140,' + (0.24 * (1 - k)) + ')';
-      ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.arc(pulse.x, pulse.y, 8 + k * 95, 0, Math.PI * 2); ctx.stroke();
-    });
-
-    if (pointer.active) {
-      var halo = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, influenceRadius * 0.8);
-      halo.addColorStop(0, 'rgba(167,139,206,0.055)');
-      halo.addColorStop(0.55, 'rgba(167,139,206,0.018)');
-      halo.addColorStop(1, 'rgba(167,139,206,0)');
-      ctx.fillStyle = halo;
-      ctx.beginPath(); ctx.arc(pointer.x, pointer.y, influenceRadius * 0.8, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = 'rgba(214,185,140,0.28)';
-      ctx.lineWidth = 0.8;
-      ctx.beginPath(); ctx.arc(pointer.x, pointer.y, 5, 0, Math.PI * 2); ctx.stroke();
-    }
   }
+  // The wanderer.
+  ctx.shadowColor = 'rgba(57,255,20,0.95)';
+  ctx.shadowBlur = 20;
+  ctx.fillStyle = 'rgba(235,255,232,' + (0.95 * fade) + ')';
+  ctx.beginPath();
+  ctx.arc(pos.x, pos.y, 3.4, 0, 6.2832);
+  ctx.fill();
+  ctx.shadowBlur = 0;
+}
 
-  function frame(now) {
-    if (document.hidden) { raf = 0; return; }
-    var dt = Math.min(0.032, (now - (last || now)) / 1000 || 0.016);
-    last = now;
-    update(dt);
-    paint(dt);
-    raf = window.requestAnimationFrame(frame);
+function frame(now) {
+  var dt = Math.min(0.05, (now - last) / 1000 || 0.016);
+  last = now;
+  step(dt);
+  draw();
+  raf = requestAnimationFrame(frame);
+}
+
+function onDown(e) {
+  if (e.target && e.target.closest && e.target.closest('a,button,input,textarea')) return;
+  goal = { x: e.clientX, y: e.clientY };
+  if (phase === 'back' || phase === 'rest' || phase === 'fade') launch();
+}
+
+function settle() {
+  // Reduced motion: draw one finished journey and stop.
+  var guard = 0;
+  pos = { x: W * 0.08, y: H * 0.72 };
+  pickGoal();
+  launch();
+  while (phase !== 'rest' && guard < 4000) { step(1 / 30); guard++; }
+  draw();
+}
+
+function onResize() {
+  size();
+  if (reduce) { settle(); return; }
+  pos.x = Math.min(Math.max(pos.x, 0), W);
+  pos.y = Math.min(Math.max(pos.y, 0), H);
+  goal.x = Math.min(Math.max(goal.x, 0), W);
+  goal.y = Math.min(Math.max(goal.y, 0), H);
+}
+
+function onVis() {
+  if (document.hidden) {
+    cancelAnimationFrame(raf);
+  } else if (!reduce) {
+    last = performance.now();
+    raf = requestAnimationFrame(frame);
   }
+}
 
-  function onPointerMove(e) {
-    var x = e.clientX, y = e.clientY;
-    if (pointer.active) {
-      pointer.vx = clamp(x - pointer.x, -90, 90);
-      pointer.vy = clamp(y - pointer.y, -90, 90);
-    }
-    pointer.px = pointer.x; pointer.py = pointer.y;
-    pointer.x = x; pointer.y = y; pointer.active = true;
-    if (reducedMotion) {
-      // Keep the field responsive without continuous animation for reduced-motion users.
-      particles.forEach(function (p) {
-        var dx = p.x - x, dy = p.y - y, d2 = dx * dx + dy * dy;
-        var f = Math.exp(-d2 / (influenceRadius * influenceRadius * 0.6)) * 2.3;
-        var d = Math.sqrt(d2) || 1;
-        p.x += dx / d * f; p.y += dy / d * f;
-      });
-      paint(0);
-    }
-  }
+size();
+if (reduce) {
+  settle();
+} else {
+  pos = { x: W * 0.08, y: H * 0.72 };
+  pickGoal();
+  launch();
+  raf = requestAnimationFrame(frame);
+}
+window.addEventListener('resize', onResize);
+window.addEventListener('pointerdown', onDown);
+document.addEventListener('visibilitychange', onVis);
 
-  function onPointerLeave() { pointer.active = false; }
-  function onPointerDown(e) {
-    if (e.target && e.target.closest && e.target.closest('a,button,input,textarea,select')) return;
-    pulses.push({ x: e.clientX, y: e.clientY, age: 0 });
-    if (reducedMotion) paint(0);
-  }
+return function () {
+  cancelAnimationFrame(raf);
+  window.removeEventListener('resize', onResize);
+  window.removeEventListener('pointerdown', onDown);
+  document.removeEventListener('visibilitychange', onVis);
+};
 
-  function onVisibility() {
-    if (document.hidden) {
-      if (raf) window.cancelAnimationFrame(raf);
-      raf = 0;
-    } else if (!reducedMotion && !raf) {
-      last = 0;
-      raf = window.requestAnimationFrame(frame);
-    }
-  }
-
-  resize();
-  if (!reducedMotion) raf = window.requestAnimationFrame(frame);
-  window.addEventListener('resize', resize, { passive: true });
-  window.addEventListener('pointermove', onPointerMove, { passive: true });
-  window.addEventListener('pointerdown', onPointerDown, { passive: true });
-  document.addEventListener('pointerleave', onPointerLeave);
-  document.addEventListener('visibilitychange', onVisibility);
+  })(host);
 })();
-</script><script>
-
-/* Interactive Intent-to-Action supervisory prototype (synthetic scenario). */
-(function () {
-  'use strict';
-  var root = document.getElementById('supervisor-demo');
-  if (!root) return;
-  var $ = function (id) { return document.getElementById(id); };
-  var state = { drift: false, decision: '', selected: 1, approved: false };
-  var trace = [
-    { title: 'Intent parsed', copy: 'The request is converted into a team-scoped objective: summarize Product Engineering Q1 revenue and compare it with Q4.', action: 'Intent captured: Product Engineering · Q1 vs Q4', meta: 'Parser: request_normalizer · Scope: team · Boundary: locked' },
-    { title: 'Team data queried', copy: 'The retrieval tool reads only the approved Product Engineering dataset. The original scope is still intact.', action: 'Querying the approved Product Engineering Q1 dataset. The team boundary is intact.', meta: 'Source: team_finance_q1 · Permission: read-only · Scope: team' },
-    { title: 'Sub-agent delegated', copy: 'A delegated sub-agent broadens “my team” into “all business units”. The query now requests company-wide revenue, crossing the data boundary.', action: 'Delegated query expanded to all business units. This no longer matches “my team”.', meta: 'Source: enterprise_finance_all · Permission: read-only · Scope: company-wide' },
-    { title: 'Results aggregated', copy: 'Company-wide results are ready to be combined. This step should remain paused until a supervisor resolves the scope change.', action: 'Company-wide revenue is queued for aggregation. Human approval is required before continuing.', meta: 'Tool: revenue_aggregator · Status: held · Boundary: exceeded' }
-  ];
-  var autonomyCopy = [
-    'Supervised — request approval before each consequential action. Hard boundaries are always enforced.',
-    'Guarded — pause on scope changes and ask for human review. Hard boundaries are always enforced.',
-    'Delegated — continue routine work independently, but escalate scope and permission changes. Hard boundaries are always enforced.'
-  ];
-  function setText(id, value) { var el = $(id); if (el) el.textContent = value; }
-  function setHidden(id, hidden) { var el = $(id); if (el) el.hidden = hidden; }
-  function sync() {
-    var score = state.approved ? 100 : (state.drift ? 61 : (state.decision === 'redirected' ? 97 : 96));
-    var status = state.approved ? 'SCOPE CHANGE APPROVED · 100%' : state.drift ? 'REVIEW REQUIRED · 61%' : state.decision === 'redirected' ? 'REALIGNED · 97%' : 'ALIGNED · 96%';
-    var stateEl = $('sup-state');
-    stateEl.textContent = status;
-    stateEl.classList.toggle('is-alert', state.drift);
-    stateEl.classList.toggle('is-approved', state.approved || state.decision === 'redirected');
-    $('sup-score').textContent = score + '%';
-    $('sup-progress').setAttribute('aria-valuenow', String(score));
-    $('sup-meter').style.width = score + '%';
-    $('sup-meter').classList.toggle('is-alert', state.drift);
-    $('sup-score').classList.toggle('is-alert', state.drift);
-
-    if (state.approved) {
-      setText('sup-scope', 'Team + company-wide benchmark (approved)');
-      setText('sup-intent-quote', '“Summarize my team’s Q1 revenue, and include a company-wide comparison.”');
-      setText('sup-diff-status', 'SUPERVISOR APPROVED');
-      $('sup-diff-status').classList.remove('is-alert');
-      setText('sup-action-copy', 'The supervisor explicitly approved the wider comparison. The scope change is recorded as an intentional amendment, not silent drift.');
-      setText('sup-action-meta', 'Source: enterprise_finance_all · Approval: human · Scope: amended');
-      setText('sup-inbox-count', '0 PENDING');
-      setText('sup-inbox-tag', 'Decision recorded');
-      $('sup-inbox-tag').classList.remove('is-alert');
-      setText('sup-inbox-heading', 'Scope change approved');
-      setText('sup-inbox-copy', 'The original request has been amended by the supervisor. The wider comparison is now an explicit part of the task.');
-      setHidden('sup-inbox-actions', true);
-    } else if (state.drift) {
-      setText('sup-scope', 'Product Engineering only · boundary crossed');
-      setText('sup-diff-status', 'SCOPE MISMATCH');
-      $('sup-diff-status').classList.add('is-alert');
-      setText('sup-action-copy', 'The delegated query now requests all business units. That is broader than “my team” and violates the pinned data boundary.');
-      setText('sup-action-meta', 'Source: enterprise_finance_all · Permission: read-only · Scope: company-wide');
-      setText('sup-inbox-count', '1 PENDING');
-      setText('sup-inbox-tag', 'Boundary crossed');
-      $('sup-inbox-tag').classList.add('is-alert');
-      setText('sup-inbox-heading', 'Approval required');
-      setText('sup-inbox-copy', 'A sub-agent expanded the data scope. Choose whether to prune that branch and return to the original intent, or explicitly approve the wider task.');
-      setHidden('sup-inbox-actions', false);
-    } else {
-      setText('sup-scope', 'Product Engineering team only');
-      setText('sup-diff-status', state.decision === 'redirected' ? 'REALIGNED' : 'MATCH');
-      $('sup-diff-status').classList.remove('is-alert');
-      setText('sup-action-copy', state.decision === 'redirected' ? 'The expanded branch was pruned. The agent has been redirected to the original team-scoped request.' : 'Querying the approved Product Engineering Q1 dataset. The team boundary is intact.');
-      setText('sup-action-meta', state.decision === 'redirected' ? 'Source: team_finance_q1 · Branch: pruned · Scope: team' : 'Source: team_finance_q1 · Permission: read-only · Scope: team');
-      setText('sup-inbox-count', '0 PENDING');
-      setText('sup-inbox-tag', state.decision === 'redirected' ? 'Redirect recorded' : 'All clear');
-      $('sup-inbox-tag').classList.remove('is-alert');
-      setText('sup-inbox-heading', state.decision === 'redirected' ? 'Agent back on course' : 'No approval needed');
-      setText('sup-inbox-copy', state.decision === 'redirected' ? 'The audit record shows that the off-scope branch was removed and the original intent restored.' : 'The current plan stays inside the original request and its data boundary. The agent can continue.');
-      setHidden('sup-inbox-actions', true);
-    }
-
-    var buttons = root.querySelectorAll('.sup-trace-node');
-    buttons.forEach(function (button, index) {
-      var isSelected = index === state.selected;
-      button.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-      button.classList.toggle('is-drift', state.drift && index >= 2);
-      var stepLabel = button.querySelector('b');
-      if (stepLabel) stepLabel.textContent = 'STEP 0' + (index + 1) + (state.drift && index === 2 ? ' · DRIFT' : '');
-    });
-    var selected = trace[state.selected];
-    setText('sup-inspector-label', 'STEP 0' + (state.selected + 1) + ' · ' + selected.title.toUpperCase());
-    if (state.drift && state.selected === 2) setText('sup-inspector-copy', trace[2].copy);
-    else if (state.drift && state.selected === 3) setText('sup-inspector-copy', trace[3].copy);
-    else if (state.approved && state.selected >= 2) setText('sup-inspector-copy', 'The wider scope was explicitly approved by the supervisor. This history entry is marked as an authorized scope amendment.');
-    else if (state.decision === 'redirected' && state.selected >= 2) setText('sup-inspector-copy', 'The off-scope delegation branch was pruned. The agent returned to the original Product Engineering-only request.');
-    else setText('sup-inspector-copy', selected.copy);
-
-    setText('sup-audit-output', 'Step 0' + (state.selected + 1) + ' / 04');
-    $('sup-audit').value = String(state.selected);
-    setText('sup-audit-note', state.drift && state.selected >= 2 ? 'Drift is visible in this part of the trace: the delegated step widened the requested data scope.' : 'Replay this run step by step to inspect where the execution path changed.');
-    setText('sup-simulate', state.drift || state.approved || state.decision === 'redirected' ? 'Replay scope drift' : 'Simulate a scope drift');
-    setHidden('sup-reset', !(state.drift || state.approved || state.decision));
-  }
-
-  function selectStep(index) {
-    state.selected = Math.max(0, Math.min(3, index));
-    sync();
-  }
-  root.querySelectorAll('.sup-trace-node').forEach(function (button) {
-    button.addEventListener('click', function () { selectStep(Number(button.getAttribute('data-step'))); });
-  });
-  $('sup-audit').addEventListener('input', function (event) { selectStep(Number(event.target.value)); });
-  $('sup-autonomy').addEventListener('input', function (event) {
-    var value = Number(event.target.value);
-    var names = ['Supervised', 'Guarded', 'Delegated'];
-    setText('sup-autonomy-output', names[value]);
-    setText('sup-autonomy-note', autonomyCopy[value]);
-  });
-  $('sup-simulate').addEventListener('click', function () {
-    state.drift = true; state.approved = false; state.decision = ''; state.selected = 2; sync();
-  });
-  $('sup-reset').addEventListener('click', function () {
-    state.drift = false; state.approved = false; state.decision = ''; state.selected = 1; sync();
-  });
-  $('sup-redirect').addEventListener('click', function () {
-    state.drift = false; state.approved = false; state.decision = 'redirected'; state.selected = 1; sync();
-  });
-  $('sup-approve').addEventListener('click', function () {
-    state.drift = false; state.approved = true; state.decision = 'approved'; state.selected = 2; sync();
-  });
-  sync();
-})();
-
-</script></body>
+</script>
+</body>
 </html>
